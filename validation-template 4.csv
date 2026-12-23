@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Rows 15 and 17 (ALERT-0014 and ALERT-0016, P1) show the P1 containment action, escalate_to ""Incident lead immediately"" and response_time ""15 minutes""","Rows 15 and 17 showed the P1 containment action, ""Incident lead immediately"" and ""15 minutes""",pass,T01.png
+T02,Missing or empty input,"After clearing E15 (ALERT-0014 severity), J15 = UNSCORED and K15 shows the UNSCORED action (no automatic action, fix data and rescore)","After clearing E15, J15 showed UNSCORED and K15 showed the UNSCORED action; the value was not silently replaced",pass,T02.png
+T03,Constraint violation,"After typing P9 in J15, K15 = ""NO MATCH: manual review"" and L15 = ""Incident lead""","After typing P9 in J15, K15 showed ""NO MATCH: manual review"" and L15 showed ""Incident lead""",pass,T03.png
+,,,,,
+,,,,,
+,,,,,
+"NOTE: All three tests were run on copies of Playbook_Test, using synthetic data.
+The tests checked the playbook lookup logic only. No containment actions were run live.
+Invalid or missing values fall back to manual review and an escalation to the incident lead, which matches the playbook rule.",,,,,
